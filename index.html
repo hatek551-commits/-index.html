@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ПЕРЕКУП PRO v3 — Гараж и Аукцион</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">🔩 ПЕРЕКУП <span>PRO</span></div>
+  <div class="header-right">
+    <button class="music-btn" id="music-toggle" onclick="toggleMusic()" title="Фоновая музыка">🔇</button>
+    <div class="stat-pill money" id="ui-money">50 000 ₽</div>
+    <div class="stat-pill rep" id="ui-rep">⭐ 0</div>
+  </div>
+</header>
+
+<div id="toast">Уведомление</div>
+
+<div class="container">
+  <!-- РЫНОК -->
+  <div id="tab-market" class="section active">
+    <div class="top-bar">
+      <h2>🛒 Рынок</h2>
+      <div class="timer-group">
+        <span class="timer-badge" id="market-timer">⏳ 05:00</span>
+        <button class="btn" onclick="refreshMarket(true)">🔄 500 ₽</button>
+      </div>
+    </div>
+    <div class="cat-tabs">
+      <button class="btn btn-orange" id="filter-all" onclick="setFilter('all')">Все</button>
+      <button class="btn" id="filter-tech" onclick="setFilter('tech')">📱 Техника</button>
+      <button class="btn" id="filter-auto" onclick="setFilter('auto')">🚗 Авто</button>
+    </div>
+    <div id="market-list"></div>
+  </div>
+
+  <!-- КОНТЕЙНЕРЫ -->
+  <div id="tab-containers" class="section">
+    <div class="top-bar">
+      <h2>🚢 Боксы</h2>
+      <div class="stat-pill" id="ui-slots-cont">Места: 0/2</div>
+    </div>
+    <div id="containers-list"></div>
+    <div id="container-loot"></div>
+  </div>
+
+  <!-- ГАРАЖ -->
+  <div id="tab-garage" class="section">
+    <div class="top-bar">
+      <h2>🔧 Гараж</h2>
+      <div class="stat-pill" id="ui-slots">Места: 0/2</div>
+    </div>
+    <div id="garage-list"></div>
+  </div>
+
+  <!-- НАВЫКИ И ПРОФИЛЬ -->
+  <div id="tab-skills" class="section">
+    <div class="top-bar">
+      <h2>⭐ Прокачка</h2>
+    </div>
+    <div id="skills-list"></div>
+
+    <div class="card">
+      <div class="item-title">🏆 Достижения (<span id="ach-count">0/0</span>)</div>
+      <div id="achievements-list" class="ach-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="item-title">🎟️ Промокоды</div>
+      <div class="input-row">
+        <input type="text" id="promo-input" placeholder="Введи код...">
+        <button class="btn btn-orange" onclick="usePromo()">ОК</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="item-title">📊 Статистика</div>
+      <p class="muted-text" id="ui-stats"></p>
+      <button class="btn btn-red full-w" style="margin-top:10px;" onclick="resetGame()">Сбросить игру</button>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА ТОРГА -->
+<div class="modal-backdrop" id="haggle-modal">
+  <div class="modal">
+    <div class="card-header">
+      <div class="item-title" id="haggle-title">🗣️ Торг</div>
+      <button class="btn btn-red" style="padding:4px 10px;" onclick="closeHaggle()">✕</button>
+    </div>
+    <div class="mood-bar">
+      <span id="haggle-role">Продавец</span>
+      <span id="haggle-patience">❤️❤️❤️</span>
+    </div>
+    <div class="chat-bubble" id="haggle-msg">...</div>
+    <div class="price-box">
+      <span class="muted-text" id="haggle-price-label">Цена:</span>
+      <span class="price-tag" id="haggle-price">0 ₽</span>
+    </div>
+    <div class="actions" id="haggle-actions"></div>
+  </div>
+</div>
+
+<nav>
+  <button class="active" onclick="switchTab('market', this)"><span>🛒</span>Рынок</button>
+  <button onclick="switchTab('containers', this)"><span>🚢</span>Боксы</button>
+  <button onclick="switchTab('garage', this)"><span>🔧</span>Гараж (<b id="nav-count">0</b>)</button>
+  <button onclick="switchTab('skills', this)"><span>⭐</span>Ещё</button>
+</nav>
+
+<script src="data.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
