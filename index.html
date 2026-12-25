@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ПЕРЕКУП PRO v4</title>
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+
+<header>
+  <div class="logo">🤝 ПЕРЕКУП <span>PRO</span></div>
+  <div class="header-right">
+    <div class="stat-box money" id="ui-money">50 000 ₽</div>
+    <div class="stat-box rep" id="ui-rep">⭐ 0</div>
+    <button class="music-btn" id="music-toggle" onclick="toggleMusic()">🔇</button>
+  </div>
+</header>
+
+<div id="toast">Уведомление</div>
+
+<div class="container">
+  <!-- РЫНОК -->
+  <div id="tab-market" class="section active">
+    <div class="top-bar">
+      <div>
+        <h2>🛒 Рынок</h2>
+        <div class="timer-sub">Обновление через: <b id="market-timer">05:00</b></div>
+      </div>
+      <button class="btn btn-dark" onclick="refreshMarket(true)">🔄 Обновить (500 ₽)</button>
+    </div>
+    <div class="cat-tabs">
+      <button class="btn" id="filter-all" onclick="setFilter('all')">Все</button>
+      <button class="btn btn-dark" id="filter-tech" onclick="setFilter('tech')">📱 Техника</button>
+      <button class="btn btn-dark" id="filter-auto" onclick="setFilter('auto')">🚗 Авто</button>
+    </div>
+    <div id="market-list"></div>
+  </div>
+
+  <!-- БОКСЫ -->
+  <div id="tab-boxes" class="section">
+    <div class="top-bar">
+      <h2>📦 Таможня и Боксы</h2>
+    </div>
+    <div id="boxes-list"></div>
+  </div>
+
+  <!-- ГАРАЖ -->
+  <div id="tab-garage" class="section">
+    <div class="top-bar">
+      <h2>🔧 Мой Гараж</h2>
+      <div class="stat-box" id="ui-slots">Места: 0/3</div>
+    </div>
+    <div id="garage-list"></div>
+  </div>
+
+  <!-- НАВЫКИ И ПРОФИЛЬ -->
+  <div id="tab-skills" class="section">
+    <div class="top-bar">
+      <h2>⭐ Прокачка</h2>
+    </div>
+    <div id="skills-list"></div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="item-title" style="margin-bottom:8px;">🎁 Промокод</div>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="promo-input" placeholder="Введи код (напр. ОБНОВА)" style="flex:1; padding:10px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#fff; font-weight:700; text-transform:uppercase;">
+        <button class="btn btn-green" onclick="applyPromo()">ОК</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="item-title" style="margin-bottom:10px;">🏆 Достижения</div>
+      <div class="ach-grid" id="ach-list"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="item-title">📊 Статистика</div>
+      <p style="font-size:13px; color:var(--muted); margin-top:8px;" id="ui-stats"></p>
+      <button class="btn btn-red" style="margin-top:12px; width:100%;" onclick="resetGame()">Сбросить прогресс</button>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА ТОРГА -->
+<div class="modal-bg" id="haggle-modal">
+  <div class="modal-box">
+    <h3 id="haggle-title">🗣️ Торг</h3>
+    <p id="haggle-desc" style="font-size:13px; color:var(--muted); margin:6px 0 12px;"></p>
+    <div class="haggle-price" id="haggle-price">0 ₽</div>
+    <div class="cond-wrap">
+      <div class="cond-label"><span>Терпение клиента</span></div>
+      <div class="bar-bg"><div class="bar-fill" id="haggle-patience" style="width:100%; background:var(--green);"></div></div>
+    </div>
+    <div class="actions" id="haggle-btns" style="margin-top:12px;"></div>
+    <div class="actions" style="margin-top:10px;">
+      <button class="btn btn-green" onclick="acceptHaggle()">🤝 Согласиться</button>
+      <button class="btn btn-dark" onclick="closeHaggle()">✖ Отмена</button>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <button class="active" onclick="switchTab('market', this)"><span>🛒</span>Рынок</button>
+  <button onclick="switchTab('boxes', this)"><span>📦</span>Боксы</button>
+  <button onclick="switchTab('garage', this)"><span>🔧</span>Гараж (<b id="nav-count">0</b>)</button>
+  <button onclick="switchTab('skills', this)"><span>⭐</span>Профиль</button>
+</nav>
+
+<script src="data.js?v=4"></script>
+<script src="audio.js?v=4"></script>
+<script src="game.js?v=4"></script>
+</body>
+</html>
